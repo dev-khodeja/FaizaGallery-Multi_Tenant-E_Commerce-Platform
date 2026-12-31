@@ -55,16 +55,16 @@ This project provides the core customer shopping flow and organization-scoped to
 Create `server/.env` with the required settings:
 
 ```env
-MONGO_URI=mongodb://127.0.0.1:27017/faizagallery
+MONGO_URI=replace-with-your-mongodb-connection-uri
 JWT_SECRET=replace-with-a-long-random-secret
-CLIENT_URL=http://localhost:5173
-ADMIN_EMAIL=admin@faiza.local
+CLIENT_URL=replace-with-your-frontend-url
+ADMIN_EMAIL=replace-with-your-admin-email
 ADMIN_PASSWORD=replace-with-a-strong-password
 PORT=5000
 DEFAULT_ORG_SLUG=bag-shop
 ```
 
-`ADMIN_PASSWORD` must satisfy the application's password-strength validation. Keep real credentials private and do not commit `.env` files. `CLIENT_URL` can contain a comma-separated list of allowed frontend origins. In production, use a JWT secret of at least 32 characters and set the correct frontend origin.
+Replace the placeholder values with your MongoDB connection URI, a long random JWT secret, your frontend URL, and the admin email and password. `ADMIN_PASSWORD` must satisfy the application's password-strength validation. Keep real credentials private and do not commit `.env` files. `CLIENT_URL` can contain a comma-separated list of allowed frontend origins. In production, use a JWT secret of at least 32 characters and set the correct frontend origin. `PORT` and `DEFAULT_ORG_SLUG` can be left at their defaults or changed to match your setup.
 
 To load the example products and categories in a development database, optionally add:
 
@@ -72,7 +72,7 @@ To load the example products and categories in a development database, optionall
 SEED_DEMO=true
 ```
 
-The server creates or updates the initial organization admin during startup. `ADMIN_EMAIL` defaults to `admin@faiza.local`; an `ADMIN_PASSWORD` is required when creating the initial admin and must be set if the legacy seeded admin password is still active. The server exposes a health endpoint at `http://localhost:5000/api/health`.
+The server creates or updates the initial organization admin during startup. `ADMIN_EMAIL` defaults to `admin@faiza.com`; an `ADMIN_PASSWORD` is required when creating the initial admin and must be set if the legacy seeded admin password is still active. The server exposes a health endpoint at `http://localhost:5000/api/health`.
 
 Email delivery is optional for local startup. Configure `EMAIL_USER` and `EMAIL_PASS` to enable password-recovery and other email notifications. By default, the server uses Gmail; for another SMTP provider, set `EMAIL_HOST` and optionally `EMAIL_PORT` (defaults to `465`) and `EMAIL_SECURE` (defaults to `true` on port 465). `EMAIL_SERVICE` selects a Nodemailer service when `EMAIL_HOST` is not set, and `EMAIL_FROM` can override the sender address.
 
